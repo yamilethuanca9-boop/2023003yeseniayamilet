@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Desarrollo de una aplicación web para calcular el promedio de 5 notas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        .contenedor-examen {
+            max-width: 500px;
+            margin: auto;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #b98fa9;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #9176b7;
+        }
+
+        #resultado-final {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2em;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor-examen">
+        <h2>Calculadora de Promedio</h2>
+        <p>Ingrese las 5 notas requeridas:</p>
+
+        <div class="campo">
+            <label>Nota 1:</label>
+            <input type="number" id="nota1" step="0.01" min="0" max="20">
+        </div>
+        <div class="campo">
+            <label>Nota 2:</label>
+            <input type="number" id="nota2" step="0.01" min="0" max="20">
+        </div>
+        <div class="campo">
+            <label>Nota 3:</label>
+            <input type="number" id="nota3" step="0.01" min="0" max="20">
+        </div>
+        <div class="campo">
+            <label>Nota 4:</label>
+            <input type="number" id="nota4" step="0.01" min="0" max="20">
+        </div>
+        <div class="campo">
+            <label>Nota 5:</label>
+            <input type="number" id="nota5" step="0.01" min="0" max="20">
+        </div>
+
+        <button onclick="procesarNotas()">Calcular Resultado</button>
+
+        <div id="resultado-final"></div>
+    </div>
+
+    <script>
+        function procesarNotas() {
+            const n1 = parseFloat(document.getElementById('nota1').value);
+            const n2 = parseFloat(document.getElementById('nota2').value);
+            const n3 = parseFloat(document.getElementById('nota3').value);
+            const n4 = parseFloat(document.getElementById('nota4').value);
+            const n5 = parseFloat(document.getElementById('nota5').value);
+
+            if (isNaN(n1) || isNaN(n2) || isNaN(n3) || isNaN(n4) || isNaN(n5)) {
+                alert("Por favor, complete las 5 notas antes de calcular.");
+                return;
+            }
+
+            const promedioFinal = (n1 + n2 + n3 + n4 + n5) / 5;
+            let estadoAcademico = "";
+            let colorFondo = "";
+
+            if (promedioFinal >= 18 && promedioFinal <= 20) {
+                estadoAcademico = "Excelente";
+                colorFondo = "#d4edda";
+            } else if (promedioFinal >= 14 && promedioFinal <= 17.99) {
+                estadoAcademico = "Bueno";
+                colorFondo = "#d1ecf1";
+            } else if (promedioFinal >= 11 && promedioFinal <= 13.99) {
+                estadoAcademico = "Regular";
+                colorFondo = "#fff3cd";
+            } else if (promedioFinal >= 0 && promedioFinal <= 10.99) {
+                estadoAcademico = "Malo";
+                colorFondo = "#f8d7da";
+            }
+
+            const cajaResultado = document.getElementById('resultado-final');
+            cajaResultado.style.display = "block";
+            cajaResultado.style.backgroundColor = colorFondo;
+            cajaResultado.innerHTML = `<strong>Promedio:</strong> ${promedioFinal.toFixed(2)}<br>
+                                       <strong>Estado:</strong> ${estadoAcademico}`;
+        }
+    </script>
+
+</body>
+
+</html>
